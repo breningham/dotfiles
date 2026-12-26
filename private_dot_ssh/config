@@ -10,3 +10,15 @@ Host github.com
 Host macbook
   HostName brendans-macbook-pro
   User brendaningham
+
+# On the home LAN (Linux machines), go to homelab1 directly instead of over the tailnet.
+# Elsewhere, and on the MacBook (no `ip`), MagicDNS and the tailnet are used.
+Match originalhost homelab1 exec "ip -4 addr 2>/dev/null | grep -q 'inet 192.168.50.'"
+  HostName 192.168.50.246
+  HostKeyAlias homelab1
+
+# The MacBook's local account isn't bingham.
+Host homelab1
+  User bingham
+  # Commits there are signed with the Bitwarden key through the forwarded agent.
+  ForwardAgent yes
