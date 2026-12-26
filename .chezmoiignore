@@ -10,6 +10,20 @@ README.md
 .local/bin/toggle-monitor.sh
 {{ end }}
 
+{{- /* Machines not re-initialised since `role` was added count as desktops. */}}
+{{- $role := index . "role" | default "desktop" }}
+{{ if ne $role "desktop" }}
+.local/bin/arctis_nova_monitor.sh
+.local/bin/toggle-monitor.sh
+{{ end }}
+
+{{ if eq $role "server" }}
+.config/kitty
+.config/ghostty
+.claude/hooks
+.claude/settings.json
+{{ end }}
+
 {{ if ne .chezmoi.os "darwin" }}
 Library/
 .config/kitty/macos-keys.conf

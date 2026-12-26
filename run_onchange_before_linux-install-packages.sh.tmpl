@@ -1,4 +1,4 @@
-{{ if eq .chezmoi.os "linux" -}}
+{{ if and (eq .chezmoi.os "linux") (or (eq (index .chezmoi.osRelease "id") "arch") (contains "arch" (index .chezmoi.osRelease "idLike" | default ""))) -}}
 #!/bin/bash
 # Runs before files are applied (the settings.json modify script needs jq), and
 # again only when the Linux package lists change:

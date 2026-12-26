@@ -1,0 +1,16 @@
+{{ if and (eq .chezmoi.os "linux") (stat "/run/ostree-booted") -}}
+#!/bin/bash
+# Fedora Atomic images (Bazzite): the base OS is read-only, so CLI tools come from the
+# Homebrew that Bazzite ships. Re-runs only when the lists change:
+# {{ list .packages.common (index .packages "linux-brew") | toJson | sha256sum }}
+set -euo pipefail
+export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+command -v brew >/dev/null || { echo "brew not found; skipping packages"; exit 0; }
+
+# --no-upgrade: install what's missing, leave installed versions alone.
+brew bundle --no-upgrade --file=/dev/stdin <<BREWFILE
+{{- range concat .packages.common (index .packages "linux-brew") }}
+brew "{{ . }}"
+{{- end }}
+BREWFILE
+{{ end -}}

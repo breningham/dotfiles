@@ -57,11 +57,41 @@ packages:
   linux-aur:
     - topgrade
     - maplemono-nf
+  # Fedora (dnf; the homelab server). starship and topgrade aren't packaged, so they come from mise-server.
+  fedora:
+    - glow
+    - bat
+    - fzf
+    - atuin
+    - lsd
+    - neovim
+    - wget2-wget
+    - fish
+    - lazygit
+    - jq
+    - ripgrep
+    - fd-find
+    - tree-sitter-cli
+    - git-delta
+    - tmux
+    - gh
+  # Servers get this short mise list instead of `mise` below.
+  # Extra Homebrew formulae on Fedora Atomic (Bazzite), on top of `common`. GUI apps there come from Flatpak.
+  linux-brew:
+    - fish
+    - tmux
+    - gh
+  mise-server:
+    node: "24"
+    uv: "latest"
+    python: "3.14"
+    starship: "latest"
+    topgrade: "latest"
+    claude-code: "latest"
   mise:
     node: "24"
     npm: "11.8.0"
     npm:@bitwarden/cli: "latest"
-    npm:@google/gemini-cli: "latest"
     npm:eslint: "latest"
     npm:@eslint/mcp: "latest"
     npm:typescript: "latest"
@@ -71,5 +101,7 @@ packages:
     npm:typescript-language-server: "latest"
     bun: "latest"
     uv: "latest"
-    python: "3.14"
+    python: "3.15"
     codex: "latest"
+    claude: "latest"
+    github:google-antigravity/antigravity-cli: "latest"

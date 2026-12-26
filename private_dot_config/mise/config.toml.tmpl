@@ -1,11 +1,13 @@
 [tools]
-{{ range $tool, $version := .packages.mise -}}
+{{- $tools := .packages.mise }}
+{{- if eq (index . "role" | default "desktop") "server" }}{{ $tools = index .packages "mise-server" }}{{ end }}
+{{ range $tool, $version := $tools -}}
 "{{ $tool }}" = "{{ $version }}"
 {{ end }}
 [settings]
 # Skip releases younger than 6h (supply-chain buffer), except fast-moving AI CLIs.
 minimum_release_age = "6h"
-minimum_release_age_excludes = ["codex", "claude-code"]
+minimum_release_age_excludes = ["codex", "claude", "claude-code"]
 
 [settings.npm]
 shell_out = true

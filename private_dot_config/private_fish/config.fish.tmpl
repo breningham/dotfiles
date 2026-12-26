@@ -6,11 +6,23 @@ set -g fish_greeting  # no "Welcome to fish" banner
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 
-{{- if eq .chezmoi.os "linux" }}
 # --- Bitwarden SSH Agent Handling ---
-set -gx SSH_AUTH_SOCK "{{ .chezmoi.homeDir }}/.bitwarden-ssh-agent.sock"
-{{- else if eq .chezmoi.os "darwin" }}
-set -gx SSH_AUTH_SOCK "{{ .chezmoi.homeDir }}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+# First Bitwarden socket that exists (native, Flatpak, macOS). None on a server, so a
+# forwarded agent is kept.
+for bw_sock in {{ .chezmoi.homeDir }}/.bitwarden-ssh-agent.sock \
+        {{ .chezmoi.homeDir }}/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock \
+        {{ .chezmoi.homeDir }}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock
+    if test -S $bw_sock
+        set -gx SSH_AUTH_SOCK $bw_sock
+        break
+    end
+end
+set -e bw_sock
+
+{{- if eq .chezmoi.os "linux" }}
+
+# Homebrew on Linux (Bazzite ships it)
+test -x /home/linuxbrew/.linuxbrew/bin/brew; and /home/linuxbrew/.linuxbrew/bin/brew shellenv fish | source
 {{- end }}
 
 # --- Git & Workflow Aliases ---
@@ -18,7 +30,12 @@ alias lg='lazygit'
 alias g='git'
 
 # --- OS-Specific Aliases & Tooling ---
-{{- if eq .chezmoi.os "linux" }}
+{{- if and (eq .chezmoi.os "linux") (stat "/run/ostree-booted") }}
+# Fedora Atomic (Bazzite): image, Flatpaks and brew in one go
+alias update='ujust update'
+{{- else if and (eq .chezmoi.os "linux") (eq (index .chezmoi.osRelease "id") "fedora") }}
+alias update='sudo dnf upgrade --refresh'
+{{- else if eq .chezmoi.os "linux" }}
 # CachyOS / Arch Specifics
 alias update='sudo pacman -Syu'
 # Ensure Meld is in the path for 3-way merges

@@ -2,14 +2,23 @@
 export PATH="$HOME/.local/bin:$PATH"
 
 if [[ "$(uname)" == "Darwin" ]]; then
-    # Homebrew prioritization for macOS
     export PATH="/opt/homebrew/bin:$PATH"
-    # Bitwarden SSH socket for macOS
-    export SSH_AUTH_SOCK="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
-else
-    # Linux specific SSH socket
-    export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+    # Homebrew on Linux (Bazzite ships it)
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
+
+# First Bitwarden socket that exists (native, Flatpak, macOS). None on a server, so a
+# forwarded agent is kept.
+for bw_sock in "$HOME/.bitwarden-ssh-agent.sock" \
+        "$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock" \
+        "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"; do
+    if [[ -S "$bw_sock" ]]; then
+        export SSH_AUTH_SOCK="$bw_sock"
+        break
+    fi
+done
+unset bw_sock
 
 # Default editor settings
 export EDITOR="nvim"
@@ -38,7 +47,12 @@ alias g='git'
 alias lg='lazygit'
 
 # OS-Specific update alias
-if [[ "$(uname)" == "Linux" ]]; then
+if command -v ujust &> /dev/null; then
+    # Fedora Atomic (Bazzite): image, Flatpaks and brew in one go
+    alias update='ujust update'
+elif command -v dnf &> /dev/null; then
+    alias update='sudo dnf upgrade --refresh'
+elif [[ "$(uname)" == "Linux" ]]; then
     alias update='sudo pacman -Syu'
 else
     alias update='topgrade'

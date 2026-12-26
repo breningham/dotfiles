@@ -5,6 +5,11 @@
 {{- /* Linux always uses Ctrl (Super belongs to KDE); macOS can pick Cmd shortcuts instead. */ -}}
 {{- $kittyKeys := "ctrl" -}}
 {{- if eq .chezmoi.os "darwin" }}{{ $kittyKeys = promptChoiceOnce . "kitty_keys" "Kitty shortcuts: Cmd (macOS style) or Ctrl (same as Linux)" (list "cmd" "ctrl") "cmd" }}{{ end -}}
+{{- /* desktop: everything. laptop: GUI, minus the desktop's monitor/headset scripts.
+       server: headless, no kitty/ghostty/kitty Claude hooks, short mise list. */ -}}
+{{- $role := "desktop" -}}
+{{- if eq .chezmoi.os "darwin" }}{{ $role = "laptop" }}{{ else if not (or (env "WAYLAND_DISPLAY") (env "DISPLAY")) }}{{ $role = "server" }}{{ end -}}
+{{- $role = promptChoiceOnce . "role" "Machine role" (list "desktop" "laptop" "server") $role -}}
 
 # Symlink mode: plain files become symlinks into the source dir, so editing them
 # in place (kitty, nvim, ...) edits the repo directly and nothing drifts.
@@ -14,6 +19,7 @@ mode = "symlink"
 [data]
 profile = {{ $profile | quote }}
 kitty_keys = {{ $kittyKeys | quote }}
+role = {{ $role | quote }}
 
 [diff]
 pager = "delta"

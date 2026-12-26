@@ -1,0 +1,13 @@
+{{ if and (eq .chezmoi.os "linux") (eq (index .chezmoi.osRelease "id") "fedora") (not (stat "/run/ostree-booted")) -}}
+#!/bin/bash
+# Fedora counterpart of the Arch package script. Re-runs only when the list changes:
+# {{ .packages.fedora | toJson | sha256sum }}
+# Installs what is missing; it never upgrades the system (that's `update`).
+set -euo pipefail
+
+missing=($(for p in {{ .packages.fedora | join " " }}; do rpm -q "$p" &>/dev/null || echo "$p"; done))
+if (( ${#missing[@]} )); then
+  echo "dnf: installing ${missing[*]}"
+  sudo dnf install -y "${missing[@]}"
+fi
+{{ end -}}

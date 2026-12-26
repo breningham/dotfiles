@@ -1,6 +1,6 @@
 # Chezmoi Dotfiles
 
-My dotfiles for the CachyOS desktop and the MacBook, managed by [chezmoi](https://www.chezmoi.io/).
+My dotfiles for the CachyOS desktop, the MacBook, the homelab server and a Bazzite laptop, managed by [chezmoi](https://www.chezmoi.io/).
 
 ## New machine
 
@@ -14,6 +14,14 @@ public keys are used, and they live in `.chezmoidata.yaml`. The private keys sta
 
 On macOS it also asks whether kitty uses Cmd shortcuts (macOS style) or the same Ctrl shortcuts as Linux
 (`kitty_keys`). The `work` profile pulls with `--ff-only`; `personal` rebases.
+
+It also asks for the machine's `role`:
+- `desktop`: everything.
+- `laptop`: the same, minus the desktop's monitor and headset scripts.
+- `server`: headless, so no kitty, ghostty or kitty Claude hooks, and the short `mise-server` tool list.
+
+Packages come from pacman on Arch-based systems, dnf on Fedora, Homebrew on Fedora Atomic (Bazzite) and
+on macOS. Each script only installs what is missing.
 
 ## Day to day
 

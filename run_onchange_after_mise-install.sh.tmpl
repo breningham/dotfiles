@@ -1,5 +1,6 @@
 #!/bin/bash
 # Trigger update when mise config changes: {{ include "private_dot_config/mise/config.toml.tmpl" | sha256sum }}
+# ...or its tool lists: {{ list .packages.mise (index .packages "mise-server") | toJson | sha256sum }}
 
 {{ if eq .chezmoi.os "darwin" -}}
 # Ensure Homebrew mise is available during execution
