@@ -57,12 +57,12 @@ packages:
   linux-aur:
     - topgrade
     - maplemono-nf
-  # Fedora (dnf; the homelab server). starship and topgrade aren't packaged, so they come from mise-server.
+  # Fedora (dnf; the homelab server). starship and topgrade aren't packaged, and Fedora's atuin
+  # lags far behind the sync server, so those come from mise-server.
   fedora:
     - glow
     - bat
     - fzf
-    - atuin
     - lsd
     - neovim
     - wget2-wget
@@ -87,6 +87,7 @@ packages:
     python: "3.14"
     starship: "latest"
     topgrade: "latest"
+    atuin: "latest"
     claude-code: "latest"
   mise:
     node: "24"
