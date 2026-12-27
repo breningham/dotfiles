@@ -88,6 +88,8 @@ packages:
     starship: "latest"
     topgrade: "latest"
     atuin: "latest"
+    codex: "latest"
+    github:google-antigravity/antigravity-cli: "latest"
     claude-code: "latest"
   mise:
     node: "24"
