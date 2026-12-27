@@ -90,7 +90,7 @@ packages:
     atuin: "latest"
     codex: "latest"
     github:google-antigravity/antigravity-cli: "latest"
-    claude-code: "latest"
+    claude: "latest"
   mise:
     node: "24"
     npm: "11.8.0"
