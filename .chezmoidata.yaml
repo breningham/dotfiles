@@ -91,6 +91,8 @@ packages:
     codex: "latest"
     github:google-antigravity/antigravity-cli: "latest"
     claude: "latest"
+    # T3 Code CLI (`t3 up`, `t3 pair`); the service runs its own copy from ~/.t3/runtime.
+    npm:t3: "latest"
   mise:
     node: "24"
     npm: "11.8.0"
